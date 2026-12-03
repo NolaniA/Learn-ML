@@ -1,0 +1,1256 @@
+[
+  {
+    "id": "01",
+    "level": 1,
+    "title": "Python — ตัวแปร ฟังก์ชัน และเงื่อนไข",
+    "tools": "Python, VS Code, Git",
+    "theory": "ข้อมูล ML มักอยู่ใน list, dict หรือ array ฟังก์ชันแยกการคำนวณออกจาก I/O เพื่อให้ทดสอบซ้ำได้ กำหนดชนิดข้อมูลและพฤติกรรมเมื่อ input ว่างก่อนเขียนโค้ด ใช้ Git เก็บการเปลี่ยนแปลงและ virtual environment แยก dependency แต่ละโปรเจกต์",
+    "example": "ราคาสินค้า [100, 200, 300] มีค่าเฉลี่ย 200; ถ้าไม่มีข้อมูลต้องเลือกว่าจะคืนค่า None หรือ raise error ให้ชัดเจน",
+    "questions": [
+      {
+        "prompt": "ทำไมควรใช้ฟังก์ชันแยกการคำนวณ?",
+        "options": [
+          "ทำให้ RAM เป็นศูนย์",
+          "ทดสอบและนำกลับมาใช้ได้",
+          "ไม่ต้องมี input"
+        ],
+        "answer": 1,
+        "explanation": "ฟังก์ชันที่รับ input และคืน output ทำให้ตรวจสอบพฤติกรรมได้โดยตรง"
+      },
+      {
+        "prompt": "virtual environment มีหน้าที่อะไร?",
+        "options": [
+          "แยก dependency",
+          "เพิ่ม accuracy",
+          "แทน Git"
+        ],
+        "answer": 0,
+        "explanation": "ช่วยป้องกัน package ของแต่ละโปรเจกต์ชนกัน"
+      }
+    ],
+    "task": "เขียน mean(values) คืนค่าเฉลี่ย; input ว่างให้ raise ValueError. ทดสอบกับจำนวนติดลบและทศนิยมด้วย",
+    "hint": "sum และ len; ตรวจรายการว่างก่อนหาร",
+    "ref": "https://docs.python.org/3/tutorial/"
+  },
+  {
+    "id": "02",
+    "level": 1,
+    "title": "NumPy — Vector และ Matrix",
+    "tools": "NumPy",
+    "theory": "Array มี shape และ dtype; vectorization คำนวณทั้ง array โดยไม่เขียน loop Python ทีละตัว Dot product คือผลรวมของการคูณองค์ประกอบที่ตรงกัน และเป็นพื้นฐานของ linear model ที่ใช้ X @ w + b",
+    "example": "X=[[1,2],[3,4]], w=[2,1] จะได้ Xw=[4,10] ก่อนบวก bias",
+    "questions": [
+      {
+        "prompt": "X shape (100, 3) หมายถึงอะไร?",
+        "options": [
+          "100 ตัวอย่าง 3 features",
+          "3 ตัวอย่าง 100 features",
+          "100 classes"
+        ],
+        "answer": 0,
+        "explanation": "ตาม convention ของ tabular ML แต่ละแถวเป็นตัวอย่าง"
+      },
+      {
+        "prompt": "เครื่องหมาย @ ใช้ทำอะไรใน NumPy?",
+        "options": [
+          "ต่อ string",
+          "matrix multiplication",
+          "sort"
+        ],
+        "answer": 1,
+        "explanation": "@ ทำ matrix multiplication ไม่ใช่คูณสมาชิกแบบ *"
+      }
+    ],
+    "task": "เขียน predict(X,w,b) ให้คืน NumPy array ของ Xw+b รองรับ input เป็น list",
+    "hint": "np.asarray(X) @ np.asarray(w)",
+    "ref": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+  },
+  {
+    "id": "03",
+    "level": 1,
+    "title": "Pandas — Data Cleaning",
+    "tools": "Pandas",
+    "theory": "DataFrame เป็นตารางที่มีคอลัมน์และชนิดข้อมูล การทำความสะอาดต้องแยก duplicate, missing และค่าผิดรูปแบบ ระวังการแทน missing ด้วย 0 โดยไม่มีเหตุผล และต้อง fit วิธีเติม missing จาก training set เท่านั้นเมื่อใช้จริง",
+    "example": "ราคาที่เป็น string เช่น \"100\" สามารถแปลงเป็นตัวเลขได้ ส่วน \"bad\" ให้กลายเป็น NaN เพื่อตรวจสอบ",
+    "questions": [
+      {
+        "prompt": "ค่า missing กับ 0 เหมือนกันไหม?",
+        "options": [
+          "เหมือนกัน",
+          "ไม่เหมือนกัน",
+          "เหมือนกันเฉพาะ test"
+        ],
+        "answer": 1,
+        "explanation": "0 เป็นค่าที่มีความหมาย ส่วน missing คือไม่มีข้อมูล"
+      },
+      {
+        "prompt": "pd.to_numeric(errors=\"coerce\") ทำอะไร?",
+        "options": [
+          "แปลงค่าผิดรูปแบบเป็น NaN",
+          "ลบทุกแถว",
+          "สร้าง class label"
+        ],
+        "answer": 0,
+        "explanation": "สามารถใช้ตรวจข้อมูลเสียก่อนเลือกวิธีจัดการ"
+      }
+    ],
+    "task": "เขียน clean(df) ตัดแถวซ้ำ แปลง price เป็น numeric ลบแถว price ที่ NaN หรือ <=0 และคืน DataFrame ใหม่ไม่แก้ต้นฉบับ",
+    "hint": "drop_duplicates, to_numeric, dropna, boolean filter",
+    "ref": "https://pandas.pydata.org/docs/getting_started/"
+  },
+  {
+    "id": "04",
+    "level": 1,
+    "title": "Exploratory Data Analysis — สถิติเบื้องต้น",
+    "tools": "Pandas, Matplotlib",
+    "theory": "EDA ตรวจ distribution, missing, outlier และความสัมพันธ์ของ feature ก่อน train ค่า mean ไวต่อ outlier ขณะที่ median ทนกว่า IQR คือ Q3-Q1 ใช้ช่วยสำรวจการกระจาย แต่ outlier ไม่ใช่ข้อมูลเสียเสมอ",
+    "example": "[1,2,3,4,100] มี median=3 แต่ mean=22; ต้องตรวจเหตุผลของ 100 ก่อนตัดออก",
+    "questions": [
+      {
+        "prompt": "สถิติใดทนต่อ outlier มากกว่า?",
+        "options": [
+          "Mean",
+          "Median",
+          "Maximum"
+        ],
+        "answer": 1,
+        "explanation": "Median ขึ้นกับลำดับ ไม่ขึ้นกับขนาดของ outlier โดยตรง"
+      },
+      {
+        "prompt": "Correlation สูงสรุปเหตุและผลได้ไหม?",
+        "options": [
+          "ได้เสมอ",
+          "ได้เมื่อกราฟสวย",
+          "ไม่ได้โดยลำพัง"
+        ],
+        "answer": 2,
+        "explanation": "อาจมี confounder หรือความสัมพันธ์ที่เกิดโดยบังเอิญ"
+      }
+    ],
+    "task": "เขียน summarize(values) คืน dict mean, median, iqr โดยใช้ quantile แบบ linear; ลอง plot histogram ของข้อมูลเอง",
+    "hint": "np.mean, np.median, np.percentile",
+    "ref": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+  },
+  {
+    "id": "05",
+    "level": 1,
+    "title": "Probability — ความน่าจะเป็นและ Bayes",
+    "tools": "Python, Mathematics",
+    "theory": "ความน่าจะเป็นมีช่วง 0 ถึง 1; conditional probability P(A|B) คือโอกาส A เมื่อรู้ B กฎ Bayes คือ P(A|B)=P(B|A)P(A)/P(B) โดย P(B) คำนวณจากทุกกรณี ใน ML ใช้กับ classifier และการตีความผลทดสอบที่มี base rate ต่ำ",
+    "example": "โรคพบ 1%, sensitivity 90%, false positive 5%: posterior = .009/(.009+.0495) ประมาณ 15.4% ไม่ใช่ 90%",
+    "questions": [
+      {
+        "prompt": "Sensitivity คืออะไร?",
+        "options": [
+          "P(positive|condition)",
+          "P(condition|positive)",
+          "P(condition)"
+        ],
+        "answer": 0,
+        "explanation": "อย่าสลับ conditional probability"
+      },
+      {
+        "prompt": "เมื่อ base rate ต่ำ false positive มีผลไหม?",
+        "options": [
+          "ไม่มี",
+          "มีผลต่อ posterior",
+          "ทำให้ posterior เป็น 1 เสมอ"
+        ],
+        "answer": 1,
+        "explanation": "แม้ sensitivity สูง ผลบวกเทียมอาจมากกว่าผลบวกจริง"
+      }
+    ],
+    "task": "เขียน posterior(prior,tpr,fpr) คำนวณ posterior; raise ValueError เมื่อ denominator เป็น 0",
+    "hint": "prior*tpr / (prior*tpr+(1-prior)*fpr)",
+    "ref": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+    "id": "06",
+    "level": 1,
+    "title": "Gradient Descent — Calculus และ Loss",
+    "tools": "NumPy",
+    "theory": "Loss วัดความผิดพลาดของ model; MSE = mean((prediction-y)^2) Gradient บอกทิศที่ loss เพิ่มเร็วที่สุด ดังนั้นอัปเดต parameter ด้วย w=w-learning_rate*gradient Learning rate สูงเกินไปอาจ divergence ต่ำเกินไปอาจช้า",
+    "example": "สำหรับ y=2x, เริ่ม w=0, x=[1,2], gradient=-10; lr=.1 ทำให้ w ใหม่=1",
+    "questions": [
+      {
+        "prompt": "Gradient descent เคลื่อนทิศไหน?",
+        "options": [
+          "ทิศ gradient",
+          "ตรงข้าม gradient",
+          "สุ่มเสมอ"
+        ],
+        "answer": 1,
+        "explanation": "ลบ gradient เพื่อพยายามลด loss"
+      },
+      {
+        "prompt": "Learning rate ใหญ่มากอาจเกิดอะไร?",
+        "options": [
+          "loss พุ่งขึ้น",
+          "overfitting หายเสมอ",
+          "ข้อมูลหาย"
+        ],
+        "answer": 0,
+        "explanation": "การก้าวข้ามจุดต่ำสุดอาจทำให้ไม่ converge"
+      }
+    ],
+    "task": "เขียน fit(x,y,lr,epochs) เรียนรู้ w ของ y=wx (ไม่มี bias) เริ่ม w=0 ด้วย MSE gradient",
+    "hint": "gradient=2*mean(x*(w*x-y))",
+    "ref": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+    "id": "07",
+    "level": 2,
+    "title": "ML Workflow — Train Validation Test",
+    "tools": "scikit-learn",
+    "theory": "Supervised learning มี target; unsupervised ไม่มี target แบ่งข้อมูล train เพื่อ fit, validation เพื่อเลือก model และ test เพื่อประเมินครั้งสุดท้าย ห้ามเลือก model จาก test score ซ้ำๆ แบ่งก่อน preprocessing และใช้ seed เพื่อ reproduce",
+    "example": "ข้อมูล 100 ตัวอย่าง แบ่ง 60 train, 20 validation, 20 test; classification อาจใช้ stratify เพื่อรักษาสัดส่วนคลาส",
+    "questions": [
+      {
+        "prompt": "ชุดไหนควรใช้ปรับ hyperparameter?",
+        "options": [
+          "Test",
+          "Validation",
+          "Production labels เท่านั้น"
+        ],
+        "answer": 1,
+        "explanation": "Test เป็นการประเมินสุดท้ายหลังเลือก model"
+      },
+      {
+        "prompt": "ควร fit scaler จากชุดไหน?",
+        "options": [
+          "Train",
+          "ทุกชุดรวมกัน",
+          "Test"
+        ],
+        "answer": 0,
+        "explanation": "สถิติของ test ต้องไม่รั่วเข้า train"
+      }
+    ],
+    "task": "เขียน split_indices(n) คืน train,val,test เป็น array ของ index แบบสุ่มด้วย seed 42 อัตรา 60/20/20 สำหรับ n ที่หาร 5 ลงตัว",
+    "hint": "np.random.default_rng(42).permutation(n)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "08",
+    "level": 2,
+    "title": "Linear Regression — ทำนายค่าต่อเนื่อง",
+    "tools": "scikit-learn, NumPy",
+    "theory": "Linear regression ประมาณ y=wX+b โดยลด squared error เหมาะกับ baseline ของ regression ตรวจ residual และ MAE/RMSE สมมติฐานความสัมพันธ์เชิงเส้นอาจไม่เหมาะกับข้อมูลโค้งหรือ distribution ที่เปลี่ยน",
+    "example": "ขนาดบ้านเพิ่ม 1 หน่วย ราคาเพิ่มประมาณ w หน่วย โดยสมมติ feature อื่นคงที่",
+    "questions": [
+      {
+        "prompt": "Linear regression ทำนายอะไร?",
+        "options": [
+          "ค่าต่อเนื่อง",
+          "cluster ID เท่านั้น",
+          "ภาพเท่านั้น"
+        ],
+        "answer": 0,
+        "explanation": "ตัวอย่างคือราคา ยอดขาย หรืออุณหภูมิ"
+      },
+      {
+        "prompt": "Residual คืออะไร?",
+        "options": [
+          "จำนวน feature",
+          "y จริง - y ทำนาย",
+          "learning rate"
+        ],
+        "answer": 1,
+        "explanation": "ช่วยตรวจความผิดพลาดที่ model อธิบายไม่ได้"
+      }
+    ],
+    "task": "เขียน train(X,y) คืน fitted LinearRegression; ทดสอบข้อมูลใหม่",
+    "hint": "from sklearn.linear_model import LinearRegression",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "09",
+    "level": 2,
+    "title": "Logistic Regression — Binary Classification",
+    "tools": "scikit-learn",
+    "theory": "Logistic regression แปลง linear score เป็น probability ผ่าน sigmoid 1/(1+exp(-z)) เรียนรู้โดยลด log loss สามารถเลือก threshold เพื่อแลก precision กับ recall ไม่ใช่ linear regression แม้ชื่อมี regression",
+    "example": "P(spam)=.82 เมื่อ threshold=.5 จัดเป็น spam; หาก threshold=.9 จะไม่จัดเป็น spam",
+    "questions": [
+      {
+        "prompt": "Sigmoid ส่งออกช่วงใด?",
+        "options": [
+          "-∞ ถึง ∞",
+          "0 ถึง 1",
+          "เฉพาะ -1 และ 1"
+        ],
+        "answer": 1,
+        "explanation": "เป็นค่าระหว่าง 0 ถึง 1 สำหรับ finite logits"
+      },
+      {
+        "prompt": "เพิ่ม threshold โดยทั่วไปส่งผลอย่างไร?",
+        "options": [
+          "positive predictions ลดหรือเท่าเดิม",
+          "positive เพิ่มเสมอ",
+          "ไม่มีผล"
+        ],
+        "answer": 0,
+        "explanation": "ตัวอย่างต้องมี probability สูงขึ้นจึงเป็น positive"
+      }
+    ],
+    "task": "เขียน train(X,y) คืน pipeline StandardScaler + LogisticRegression และ classify(model,X,threshold) คืน 0/1 จาก probability ของ class 1",
+    "hint": "make_pipeline; predict_proba[:,1] >= threshold (กำหนด labels 0/1)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "10",
+    "level": 2,
+    "title": "K-Nearest Neighbors — Distance",
+    "tools": "scikit-learn",
+    "theory": "KNN ใช้ k ตัวอย่างที่ใกล้ที่สุดในการ vote class หรือเฉลี่ยค่า ระยะ Euclidean ไวต่อ scale จึงควร scale ภายใน pipeline; k เล็กไวต่อ noise, k ใหญ่ทำให้ขอบเขตเรียบขึ้น inference อาจแพงเมื่อข้อมูลใหญ่",
+    "example": "จุด (1,1) ใกล้ (1,2) มากกว่า (8,8) จึงอาจมี class เหมือนจุดแรก",
+    "questions": [
+      {
+        "prompt": "ทำไม scale feature ก่อน KNN?",
+        "options": [
+          "เพื่อให้ feature หน่วยใหญ่ไม่ครอบงำ distance",
+          "เพื่อเพิ่มจำนวน row",
+          "เพื่อสร้าง target"
+        ],
+        "answer": 0,
+        "explanation": "distance คำนวณจากขนาดเชิงตัวเลข"
+      },
+      {
+        "prompt": "k=1 เสี่ยงอะไร?",
+        "options": [
+          "ไม่ใช้ข้อมูล",
+          "ไวต่อ noise",
+          "ทำนายแต่ค่าเฉลี่ย"
+        ],
+        "answer": 1,
+        "explanation": "เพื่อนบ้านเพียงตัวเดียวอาจผิดปกติ"
+      }
+    ],
+    "task": "สร้าง pipeline StandardScaler + KNeighborsClassifier(n_neighbors=k) คืน fitted model",
+    "hint": "make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "11",
+    "level": 2,
+    "title": "Decision Tree — Rule-based Learning",
+    "tools": "scikit-learn",
+    "theory": "Tree แบ่งข้อมูลด้วย feature threshold เพื่อลด impurity เช่น Gini; leaf คืน class หรือค่าเฉลี่ย Tree ลึกสามารถจำ noise ได้ ควบคุมด้วย max_depth, min_samples_leaf และ pruning ไม่จำเป็นต้อง scale สำหรับต้นไม้ทั่วไป",
+    "example": "ถ้า income > threshold ไป branch ขวา แล้วตรวจ debt ratio ต่อ เป็น rule ที่อธิบายได้",
+    "questions": [
+      {
+        "prompt": "Tree ลึกมากอาจเกิดอะไร?",
+        "options": [
+          "Overfitting",
+          "ไม่มี prediction",
+          "ต้อง scale เสมอ"
+        ],
+        "answer": 0,
+        "explanation": "โมเดลอาจจำรายละเอียดของ train ที่ไม่ generalize"
+      },
+      {
+        "prompt": "Gini impurity ต่ำหมายถึง?",
+        "options": [
+          "class ปะปนมากขึ้น",
+          "node มี class ค่อนข้างบริสุทธิ์",
+          "feature มากขึ้น"
+        ],
+        "answer": 1,
+        "explanation": "impurity เป็นศูนย์เมื่อมี class เดียว"
+      }
+    ],
+    "task": "เขียน train(X,y,depth) คืน DecisionTreeClassifier จำกัด depth และ random_state=42",
+    "hint": "DecisionTreeClassifier(max_depth=depth,random_state=42)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "12",
+    "level": 2,
+    "title": "Random Forest — Bagging",
+    "tools": "scikit-learn",
+    "theory": "Random forest รวมต้นไม้หลายต้นที่ train จาก bootstrap samples และสุ่ม subset ของ features ช่วยลด variance เมื่อ error ของต้นไม้ไม่สัมพันธ์กันมากเกินไป Feature importance จาก impurity อาจเอนเอียงไปหา feature ที่มีค่าหลากหลาย",
+    "example": "ต้นไม้ 5 ต้น vote [1,1,0,1,0] ผลรวมคือ class 1",
+    "questions": [
+      {
+        "prompt": "Bagging ช่วยลดอะไรเป็นหลัก?",
+        "options": [
+          "Variance",
+          "จำนวน label",
+          "จำนวนตัวอย่าง test"
+        ],
+        "answer": 0,
+        "explanation": "การเฉลี่ยหลายโมเดลช่วยลดความผันผวน"
+      },
+      {
+        "prompt": "Bootstrap sampling คืออะไร?",
+        "options": [
+          "สุ่มแบบไม่คืนเสมอ",
+          "สุ่มแบบคืน",
+          "เรียงข้อมูล"
+        ],
+        "answer": 1,
+        "explanation": "ตัวอย่างเดิมถูกเลือกได้หลายครั้ง"
+      }
+    ],
+    "task": "สร้าง RandomForestClassifier 30 ต้น max_depth=4 seed=42; คืน fitted model",
+    "hint": "n_estimators, max_depth, random_state",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "13",
+    "level": 2,
+    "title": "Support Vector Machine — Margin และ Kernel",
+    "tools": "scikit-learn",
+    "theory": "SVM หา decision boundary ที่มี margin กว้าง; C ควบคุมการลงโทษ classification error และ kernel RBF ทำให้ boundary ไม่เป็นเส้นตรง gamma สูงมักทำให้ influence ของแต่ละตัวอย่างแคบลง Scale feature ก่อน train",
+    "example": "ข้อมูล XOR แยกด้วยเส้นตรงเดียวไม่ได้ แต่ RBF kernel สามารถสร้าง boundary แบบ nonlinear ได้",
+    "questions": [
+      {
+        "prompt": "Kernel RBF มีประโยชน์อะไร?",
+        "options": [
+          "สร้าง nonlinear boundary",
+          "ลด target เป็นศูนย์",
+          "แทน test set"
+        ],
+        "answer": 0,
+        "explanation": "kernel แทนความคล้ายใน feature space"
+      },
+      {
+        "prompt": "C สูงมักมีผลอย่างไร?",
+        "options": [
+          "ยอมให้ training error มากขึ้น",
+          "ลงโทษ training error มากขึ้น",
+          "ลบ support vectors ทั้งหมด"
+        ],
+        "answer": 1,
+        "explanation": "เพิ่มต้นทุนของการจำแนกผิด"
+      }
+    ],
+    "task": "สร้าง StandardScaler + SVC(kernel=\"rbf\", C=10, gamma=\"scale\") เพื่อแยก XOR",
+    "hint": "make_pipeline; SVC",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "14",
+    "level": 3,
+    "title": "Classification Metrics — Precision Recall F1",
+    "tools": "scikit-learn",
+    "theory": "Confusion matrix มี TP FP TN FN. Precision=TP/(TP+FP), recall=TP/(TP+FN), F1 คือ harmonic mean Accuracy ไม่เหมาะเมื่อคลาสไม่สมดุล ROC-AUC ดู ranking ข้าม thresholds ส่วน PR-AUC/AP มีประโยชน์กับ rare positive",
+    "example": "TP=2 FP=1 FN=2 ทำให้ precision=2/3 recall=1/2; ต้องเลือก metric ตามต้นทุนธุรกิจ",
+    "questions": [
+      {
+        "prompt": "กรณี missed fraud แพง ควรใส่ใจอะไร?",
+        "options": [
+          "Recall",
+          "จำนวน features",
+          "Training time เท่านั้น"
+        ],
+        "answer": 0,
+        "explanation": "Recall ต่ำหมายถึงพลาด fraud จำนวนมาก"
+      },
+      {
+        "prompt": "ข้อมูล 99% negative ทาย negative ทั้งหมด accuracy เท่าไร?",
+        "options": [
+          "1%",
+          "99%",
+          "0%"
+        ],
+        "answer": 1,
+        "explanation": "แต่ recall ของ positive เป็นศูนย์"
+      }
+    ],
+    "task": "เขียน metrics(y,p) คืน dict precision,recall,f1,accuracy; denominator ศูนย์ให้คืน 0",
+    "hint": "ใช้ sklearn.metrics และ zero_division=0",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "15",
+    "level": 3,
+    "title": "Regression Metrics — MAE RMSE R²",
+    "tools": "NumPy, scikit-learn",
+    "theory": "MAE เฉลี่ย absolute error อ่านง่ายในหน่วย target; RMSE ให้น้ำหนัก error ใหญ่กว่า; R² เปรียบเทียบกับ baseline ค่าเฉลี่ยและอาจติดลบบน test set ไม่ใช่เปอร์เซ็นต์ความแม่นยำ MAPE มีปัญหาเมื่อ target เป็นศูนย์",
+    "example": "error [0,0,9] มี MAE=3, RMSE≈5.196; ถ้า error ใหญ่มีต้นทุนสูง RMSE อาจเหมาะ",
+    "questions": [
+      {
+        "prompt": "RMSE ไวต่ออะไร?",
+        "options": [
+          "error ใหญ่",
+          "ชื่อคอลัมน์",
+          "class imbalance โดยตรง"
+        ],
+        "answer": 0,
+        "explanation": "การยกกำลังสองทำให้ error ใหญ่มีน้ำหนักสูง"
+      },
+      {
+        "prompt": "R² ติดลบได้หรือไม่?",
+        "options": [
+          "ไม่ได้",
+          "ได้",
+          "ได้เฉพาะ classifier"
+        ],
+        "answer": 1,
+        "explanation": "โมเดลแย่กว่า baseline ค่าเฉลี่ยบนชุดประเมินได้"
+      }
+    ],
+    "task": "เขียน metrics(y,p) คืน mae,rmse,r2 สำหรับ target ที่ไม่คงที่",
+    "hint": "mean_absolute_error, sqrt(mean_squared_error), r2_score",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "16",
+    "level": 3,
+    "title": "Cross Validation — Generalization",
+    "tools": "scikit-learn",
+    "theory": "K-fold แบ่ง train เป็น k folds แล้วสลับ validation ในแต่ละรอบ รายงานค่าเฉลี่ยและ std ใช้ StratifiedKFold เมื่อ class imbalance; GroupKFold เมื่อหลายแถวมาจากคนเดียว; TimeSeriesSplit เมื่อข้อมูลตามเวลา ต้องแยก final test ไว้",
+    "example": "5-fold มี 5 scores ไม่ใช่การ train 5 ครั้งแล้วเลือกคะแนนสูงสุดเป็นผลประเมิน",
+    "questions": [
+      {
+        "prompt": "ควรรายงาน CV อย่างไร?",
+        "options": [
+          "คะแนนดีที่สุดเท่านั้น",
+          "mean และ std",
+          "คะแนน train อย่างเดียว"
+        ],
+        "answer": 1,
+        "explanation": "สะท้อนทั้งระดับ performance และความแปรปรวน"
+      },
+      {
+        "prompt": "ข้อมูลผู้ป่วยซ้ำหลายแถวควรใช้?",
+        "options": [
+          "Group split",
+          "random split ทุกแถว",
+          "test บน train"
+        ],
+        "answer": 0,
+        "explanation": "ลด leakage จากข้อมูลผู้ป่วยคนเดียวกัน"
+      }
+    ],
+    "task": "เขียน evaluate(X,y) ใช้ pipeline scaler+logistic, StratifiedKFold 5 folds shuffle seed42 คืน array accuracy 5 ค่า",
+    "hint": "cross_val_score, StratifiedKFold",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "17",
+    "level": 3,
+    "title": "Overfitting — Regularization และ Learning Curves",
+    "tools": "scikit-learn",
+    "theory": "Underfitting คือ model เรียน pattern ไม่พอ; overfitting คือ train ดีแต่ validation แย่ Regularization จำกัดความซับซ้อน L2 penalize squared weight, L1 ช่วยให้ coefficient บางตัวเป็นศูนย์ เปรียบเทียบ learning curves และ validation ไม่ใช่ train อย่างเดียว",
+    "example": "โมเดล polynomial degree สูงอาจผ่านทุกจุด train แต่แกว่งมากระหว่างจุด; Ridge ช่วยลด coefficient ที่ใหญ่",
+    "questions": [
+      {
+        "prompt": "Train score สูงแต่ validation ต่ำบ่งชี้อะไร?",
+        "options": [
+          "Overfitting ที่เป็นไปได้",
+          "โมเดล perfect",
+          "test leakage แน่นอน"
+        ],
+        "answer": 0,
+        "explanation": "ต้องตรวจ split และ distribution ประกอบ"
+      },
+      {
+        "prompt": "Ridge ใช้ penalty แบบใด?",
+        "options": [
+          "L1",
+          "L2",
+          "ไม่มี penalty"
+        ],
+        "answer": 1,
+        "explanation": "Ridge เพิ่ม alpha*sum(w²) ใน objective"
+      }
+    ],
+    "task": "เขียน train(X,y,degree,alpha) เป็น PolynomialFeatures(include_bias=False), StandardScaler, Ridge(alpha) pipeline",
+    "hint": "fit preprocessing ภายใน pipeline",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "18",
+    "level": 3,
+    "title": "Preprocessing Pipeline — Data Leakage",
+    "tools": "scikit-learn, Pandas",
+    "theory": "Pipeline รวม preprocessing กับ estimator ทำให้ fit transform เฉพาะ train ในแต่ละ CV fold; ColumnTransformer แยก numeric/categorical Missing numeric อาจเติม median; unseen category ใช้ handle_unknown=\"ignore\" ป้องกัน prediction error ไม่ใช้ feature ที่เกิดหลังเวลาทำนาย",
+    "example": "ทำนายลูกค้าจะยกเลิกก่อนสิ้นเดือน ห้ามใช้วันที่ยกเลิกจริงเป็น feature เพราะยังไม่รู้ตอน inference",
+    "questions": [
+      {
+        "prompt": "Target leakage คืออะไร?",
+        "options": [
+          "ใช้ข้อมูลที่ไม่พร้อมตอน prediction",
+          "ใช้ seed",
+          "ใช้ pipeline"
+        ],
+        "answer": 0,
+        "explanation": "ทำให้คะแนน offline สูงเกินจริง"
+      },
+      {
+        "prompt": "Unseen category ตอน inference ควรจัดการอย่างไร?",
+        "options": [
+          "fit encoder ใหม่ทุก request",
+          "ตั้ง handle_unknown และใช้ encoder เดิม",
+          "แก้ target"
+        ],
+        "answer": 1,
+        "explanation": "รักษา feature representation ที่ train ไว้"
+      }
+    ],
+    "task": "เขียน train(X,y) สำหรับ DataFrame age, city: median+scaler สำหรับ age; most_frequent+onehot ignore สำหรับ city; logistic classifier",
+    "hint": "ColumnTransformer + Pipeline + SimpleImputer",
+    "ref": "https://scikit-learn.org/stable/common_pitfalls.html"
+  },
+  {
+    "id": "19",
+    "level": 3,
+    "title": "Hyperparameter Tuning — Grid Search",
+    "tools": "scikit-learn",
+    "theory": "Parameter เรียนจากข้อมูล ส่วน hyperparameter กำหนดก่อน train GridSearchCV ลองทุก combination ใน grid; RandomizedSearch ใช้ budget คงที่ เหมาะกับ search space ใหญ่ เลือก scoring ให้ตรงกับงาน แล้วประเมิน final test เพียงหลังจบ tuning",
+    "example": "C ของ logistic และ max_depth ของ tree เป็น hyperparameters; coefficient ของ logistic เป็น parameter",
+    "questions": [
+      {
+        "prompt": "Grid search ควรใช้ test set เลือกค่าไหม?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ใช้ test อย่างเดียว"
+        ],
+        "answer": 0,
+        "explanation": "เลือกด้วย validation/CV เพื่อรักษา test ให้เป็นอิสระ"
+      },
+      {
+        "prompt": "Search space ใหญ่มากใช้วิธีใดได้?",
+        "options": [
+          "ทายจาก test",
+          "RandomizedSearchCV",
+          "เพิ่ม label ปลอม"
+        ],
+        "answer": 1,
+        "explanation": "จำกัดจำนวน iterations ตาม budget"
+      }
+    ],
+    "task": "เขียน tune(X,y) ใช้ GridSearchCV DecisionTreeClassifier seed42, max_depth [1,2,4], cv=3, scoring=accuracy; คืน fitted search",
+    "hint": "GridSearchCV(...).fit(X,y)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "20",
+    "level": 4,
+    "title": "K-Means — Unsupervised Clustering",
+    "tools": "scikit-learn, NumPy",
+    "theory": "K-means หาจุดศูนย์กลาง k จุดโดยลดผลรวม squared distance ภายใน cluster ใช้เมื่อไม่มี label; scaling สำคัญและ cluster ID ไม่มีความหมายตามลำดับ ใช้ silhouette และ domain knowledge เลือก k; ไม่เหมาะกับ cluster รูปร่างซับซ้อนเสมอไป",
+    "example": "ลูกค้าซื้อของถี่/ไม่ถี่อาจแบ่งกลุ่มได้ แต่ cluster 0 ไม่ได้แปลว่าลูกค้าดีหรือแย่",
+    "questions": [
+      {
+        "prompt": "K-means ต้องมี target ไหม?",
+        "options": [
+          "ไม่",
+          "ต้องมี",
+          "ต้องมีสอง target"
+        ],
+        "answer": 0,
+        "explanation": "เป็น unsupervised learning"
+      },
+      {
+        "prompt": "Cluster ID 0 และ 1 สลับกันได้ไหม?",
+        "options": [
+          "ไม่ได้",
+          "ได้",
+          "ได้เฉพาะ regression"
+        ],
+        "answer": 1,
+        "explanation": "ID เป็นชื่อกลุ่มไม่ใช่ลำดับ"
+      }
+    ],
+    "task": "เขียน train(X,k) คืน KMeans ที่ใช้ n_init=10, random_state=42 และ fit ข้อมูล",
+    "hint": "KMeans(n_clusters=k,n_init=10,random_state=42)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "21",
+    "level": 4,
+    "title": "PCA — Dimensionality Reduction",
+    "tools": "scikit-learn, NumPy",
+    "theory": "PCA แปลง feature เป็นแกน orthogonal ที่เรียงตาม explained variance ลดมิติและ correlation; ไม่รับประกันว่าจะเก็บข้อมูลที่สำคัญต่อ target เพราะไม่ใช้ label Scale เมื่อ feature ต่างหน่วย และ fit PCA เฉพาะ train",
+    "example": "feature x และ 2x มีข้อมูลซ้ำกันมาก PCA หนึ่งแกนสามารถเก็บ variance เกือบทั้งหมด",
+    "questions": [
+      {
+        "prompt": "PCA ใช้ label เพื่อเลือกแกนหรือไม่?",
+        "options": [
+          "ใช้",
+          "ไม่ใช้",
+          "ใช้เฉพาะ test"
+        ],
+        "answer": 1,
+        "explanation": "แกนถูกเลือกจาก variance ของ X"
+      },
+      {
+        "prompt": "ควร fit PCA บน test ไหม?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ขึ้นกับชื่อ feature"
+        ],
+        "answer": 0,
+        "explanation": "ใช้ transformation จาก training set"
+      }
+    ],
+    "task": "เขียน reduce(X,n) คืน (fitted pipeline, transformed array) โดย StandardScaler + PCA(n_components=n)",
+    "hint": "fit_transform แล้วคืน pipeline ด้วย",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "22",
+    "level": 4,
+    "title": "Imbalanced Learning — Cost-sensitive Classification",
+    "tools": "scikit-learn",
+    "theory": "เมื่อ positive หายาก accuracy หลอกได้ เลือก precision/recall, AP หรือ cost ตามโจทย์ class_weight=\"balanced\" ให้น้ำหนักคลาสหายากมากขึ้น แต่ต้องประเมิน precision ด้วย หาก oversample ต้องทำเฉพาะ training fold ไม่ใช่ก่อน split",
+    "example": "Fraud มี 1% ของรายการ การจับ fraud เพิ่มอาจเพิ่มจำนวน alert ผิดด้วย จึงต้องวัดทั้ง recall และ workload",
+    "questions": [
+      {
+        "prompt": "Oversampling ก่อน split เสี่ยงอะไร?",
+        "options": [
+          "Leakage",
+          "ลด RAM เสมอ",
+          "ไม่มีผล"
+        ],
+        "answer": 0,
+        "explanation": "ตัวอย่างซ้ำหรือใกล้กันอาจอยู่ทั้ง train และ test"
+      },
+      {
+        "prompt": "balanced weights รับประกัน precision สูงไหม?",
+        "options": [
+          "ใช่",
+          "ไม่",
+          "ใช่เมื่อ seed=42"
+        ],
+        "answer": 1,
+        "explanation": "ต้องวัดจาก validation ที่สะท้อน production"
+      }
+    ],
+    "task": "เขียน train(X,y) คืน LogisticRegression(class_weight=\"balanced\",max_iter=1000) fitted; เขียน cost(y,p,fp=1,fn=5) คืนต้นทุนรวม",
+    "hint": "คำนวณ FP และ FN ด้วย numpy masks",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "23",
+    "level": 4,
+    "title": "Gradient Boosting — Ensemble Learning",
+    "tools": "scikit-learn",
+    "theory": "Boosting สร้างโมเดลแบบต่อเนื่องเพื่อแก้ residual หรือ negative gradient ของ loss ต่างจาก bagging ที่ train ต้นไม้หลายต้นแยกกัน ควบคุม learning_rate, n_estimators, depth และใช้ validation เพื่อตรวจ overfit XGBoost/LightGBM เป็นเครื่องมือเสริมที่นิยม",
+    "example": "โมเดลแรกทำนายราคา 100 แต่จริง 120 ขั้นถัดไปเรียนรู้ความผิดพลาดและค่อยปรับ prediction",
+    "questions": [
+      {
+        "prompt": "Boosting ต่างจาก bagging อย่างไร?",
+        "options": [
+          "เรียนรู้แบบต่อเนื่อง",
+          "ไม่ใช้ loss",
+          "ใช้ test train"
+        ],
+        "answer": 0,
+        "explanation": "โมเดลใหม่แก้ความผิดพลาดของ ensemble ก่อนหน้า"
+      },
+      {
+        "prompt": "learning_rate เล็กลงมักต้องปรับอะไร?",
+        "options": [
+          "จำนวน estimators",
+          "ชื่อ dataset",
+          "จำนวน labels เท่านั้น"
+        ],
+        "answer": 0,
+        "explanation": "มักต้องใช้ iterations มากขึ้น"
+      }
+    ],
+    "task": "สร้าง GradientBoostingRegressor(n_estimators=100,learning_rate=.1,max_depth=2,random_state=42) และ fit",
+    "hint": "ใช้ sklearn.ensemble",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "24",
+    "level": 4,
+    "title": "Time Series — Walk-forward และ Lag Features",
+    "tools": "Pandas, scikit-learn",
+    "theory": "ข้อมูลตามเวลาไม่ควร random split หากโจทย์คืออนาคต สร้าง lag จากอดีตเท่านั้น; rolling feature ต้อง shift ก่อนหากทำนายค่าปัจจุบัน Walk-forward training ใช้ข้อมูลก่อนช่วง validation ระวัง label horizon ทับกันและใช้ gap เมื่อจำเป็น",
+    "example": "ทำนายยอดขายวันนี้จากยอดเมื่อวานและค่าเฉลี่ย 3 วันก่อนหน้า ไม่รวมยอดขายวันนี้ใน feature",
+    "questions": [
+      {
+        "prompt": "Rolling mean สำหรับทำนายวันนี้ควรรวมวันนี้ไหม?",
+        "options": [
+          "ควร",
+          "ไม่ควร",
+          "ขึ้นกับ test score"
+        ],
+        "answer": 1,
+        "explanation": "หาก target วันนี้ยังไม่รู้ จะรั่วข้อมูล"
+      },
+      {
+        "prompt": "ชุด train ใน walk-forward อยู่ช่วงใด?",
+        "options": [
+          "ก่อน validation",
+          "หลัง validation",
+          "สุ่มได้เสมอ"
+        ],
+        "answer": 0,
+        "explanation": "จำลองการทำนายในอนาคต"
+      }
+    ],
+    "task": "เขียน features(series) คืน DataFrame y,lag1,mean3 ที่ dropna; mean3 ต้องใช้ 3 ค่าก่อนหน้าเท่านั้น",
+    "hint": "series.shift(1).rolling(3).mean()",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "25",
+    "level": 4,
+    "title": "Explainability — Permutation Importance",
+    "tools": "scikit-learn",
+    "theory": "Permutation importance วัดคะแนนที่ลดลงเมื่อสลับ feature หนึ่งคอลัมน์บน validation/test ที่ไม่ถูกใช้เลือกโมเดล อธิบาย model dependence ไม่ใช่ causal effect และ features ที่สัมพันธ์กันอาจแบ่งความสำคัญกัน SHAP เป็นแนวทางเสริมสำหรับ local explanations",
+    "example": "ถ้าสลับ feature รายได้แล้วคะแนนลดมาก โมเดลอาจพึ่ง feature นี้ แต่ไม่ได้พิสูจน์ว่ารายได้เป็นสาเหตุของผลลัพธ์",
+    "questions": [
+      {
+        "prompt": "Permutation importance สูงพิสูจน์ causation ไหม?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "เฉพาะ tree"
+        ],
+        "answer": 0,
+        "explanation": "เป็นความสัมพันธ์กับ prediction ของโมเดล"
+      },
+      {
+        "prompt": "ควรคำนวณบนข้อมูลใดเพื่อวัด generalization?",
+        "options": [
+          "train เท่านั้น",
+          "held-out validation",
+          "label ที่สลับแล้ว"
+        ],
+        "answer": 1,
+        "explanation": "ใช้ชุดที่ model ไม่ได้ fit"
+      }
+    ],
+    "task": "เขียน importance(model,X,y) คืน importances_mean โดย n_repeats=10,seed=42,scoring=accuracy",
+    "hint": "sklearn.inspection.permutation_importance",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "26",
+    "level": 5,
+    "title": "PyTorch — Tensor และ Autograd",
+    "tools": "PyTorch",
+    "theory": "Tensor คล้าย NumPy array แต่รองรับ device และ automatic differentiation กำหนด requires_grad=True เพื่อบันทึก computation graph; backward คำนวณ gradient สะสม ต้อง zero_grad ก่อนรอบถัดไป detach เมื่อต้องการตัด graph",
+    "example": "f(w)=w² ที่ w=3 มี gradient 6; autograd คำนวณโดย chain rule",
+    "questions": [
+      {
+        "prompt": "backward คำนวณอะไร?",
+        "options": [
+          "gradient",
+          "train/test split",
+          "accuracy เสมอ"
+        ],
+        "answer": 0,
+        "explanation": "คำนวณอนุพันธ์ของ scalar loss ตาม parameter"
+      },
+      {
+        "prompt": "gradient สะสมควรทำอะไร?",
+        "options": [
+          "เพิ่ม batch โดยไม่ตั้งใจ",
+          "zero_grad ก่อนรอบใหม่",
+          "ลบ model"
+        ],
+        "answer": 1,
+        "explanation": "ป้องกัน gradient จากรอบเก่ารวมโดยไม่ตั้งใจ"
+      }
+    ],
+    "task": "เขียน grad(x) คืน derivative ของ sum(x²) เป็น tensor ที่ไม่มี graph ต่อ",
+    "hint": "torch.tensor(dtype=torch.float32,requires_grad=True), backward()",
+    "ref": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+    "id": "27",
+    "level": 5,
+    "title": "Neural Network — MLP และ Training Loop",
+    "tools": "PyTorch",
+    "theory": "MLP ประกอบด้วย linear layers และ nonlinear activation เช่น ReLU; forward คำนวณ output, loss วัด error, backward คำนวณ gradient, optimizer.step อัปเดต weight Classification ใช้ CrossEntropyLoss กับ raw logits ไม่ต้อง softmax ก่อน loss",
+    "example": "Network 2→16→2 แปลง input 2 features เป็น logits 2 classes",
+    "questions": [
+      {
+        "prompt": "ไม่มี nonlinear activation ระหว่าง linear layers จะเป็นอย่างไร?",
+        "options": [
+          "เทียบเท่า linear transform",
+          "เรียน XOR ได้เสมอ",
+          "กลายเป็น CNN"
+        ],
+        "answer": 0,
+        "explanation": "ผลรวม linear composition ยังเป็น linear"
+      },
+      {
+        "prompt": "CrossEntropyLoss รับอะไร?",
+        "options": [
+          "softmax เสมอ",
+          "raw logits และ class indices",
+          "string label"
+        ],
+        "answer": 1,
+        "explanation": "loss จัดการ log-softmax ภายใน"
+      }
+    ],
+    "task": "เขียน train(X,y) ใช้ seed42, MLP 2→16→2 ReLU, Adam lr=.03, CrossEntropyLoss, 250 epochs full-batch; คืน eval model",
+    "hint": "torch.set_num_threads(1) เพื่อให้ lab CPU เร็ว; zero_grad/backward/step",
+    "ref": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+    "id": "28",
+    "level": 5,
+    "title": "CNN — Image Classification",
+    "tools": "PyTorch",
+    "theory": "Convolution ใช้ kernel เลื่อนผ่านภาพและ share weights จับ local patterns; pooling ลด spatial resolution Input PyTorch มี shape N,C,H,W การ flatten ต่อ fully connected layer ให้ logits; augmentation เฉพาะ train และตรวจ class balance",
+    "example": "ภาพ grayscale 8×8 มี tensor shape [batch,1,8,8]; conv padding=1 kernel=3 รักษาขนาด spatial",
+    "questions": [
+      {
+        "prompt": "Conv2d input มีลำดับมิติใด?",
+        "options": [
+          "N,C,H,W",
+          "H,W,N,C เท่านั้น",
+          "N,H เท่านั้น"
+        ],
+        "answer": 0,
+        "explanation": "PyTorch ใช้ channels-first ตามปกติ"
+      },
+      {
+        "prompt": "Kernel sharing มีประโยชน์อะไร?",
+        "options": [
+          "เพิ่ม parameter ทุกตำแหน่ง",
+          "เรียน local pattern ด้วย parameter ชุดเดียว",
+          "ลบ labels"
+        ],
+        "answer": 1,
+        "explanation": "ตรวจ pattern เดียวกันหลายตำแหน่ง"
+      }
+    ],
+    "task": "เขียน build(n_classes) คืน CNN: Conv2d(1,8,3,padding=1), ReLU, MaxPool2d(2), Flatten, Linear(8*4*4,n_classes) สำหรับ 8x8",
+    "hint": "nn.Sequential; ไม่ต้อง softmax",
+    "ref": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+    "id": "29",
+    "level": 5,
+    "title": "NLP — Text Classification และ TF-IDF",
+    "tools": "scikit-learn",
+    "theory": "Tokenization แบ่งข้อความเป็นหน่วย; bag-of-words ไม่สนลำดับมากนัก TF-IDF ลดน้ำหนักคำที่พบบ่อยทุกเอกสารและเพิ่มคำที่จำเพาะ Fit vocabulary/IDF เฉพาะ train; ภาษาไทยต้องพิจารณาตัวตัดคำหรือ character n-grams",
+    "example": "คำว่า refund อาจช่วยทำนายหมวดร้องเรียน ส่วน the พบบ่อยทุกหมวดจึงให้ข้อมูลน้อยกว่า",
+    "questions": [
+      {
+        "prompt": "ควร fit TF-IDF บนชุดไหน?",
+        "options": [
+          "Train",
+          "Test",
+          "ทุกข้อมูลรวมกัน"
+        ],
+        "answer": 0,
+        "explanation": "IDF และ vocabulary เป็นข้อมูลที่เรียนรู้จาก corpus"
+      },
+      {
+        "prompt": "ภาษาไทยไม่มีช่องว่างทุกคำ ควรพิจารณาอะไร?",
+        "options": [
+          "character n-grams หรือ tokenizer ภาษาไทย",
+          "ลบข้อความทั้งหมด",
+          "ใช้ regression เสมอ"
+        ],
+        "answer": 0,
+        "explanation": "การ split ด้วย space อาจไม่เพียงพอ"
+      }
+    ],
+    "task": "เขียน train(text,y) คืน TfidfVectorizer(ngram_range=(1,2)) + LogisticRegression(C=10) pipeline สำหรับข้อมูลตัวอย่างภาษาอังกฤษ",
+    "hint": "make_pipeline; predict รับ list ของ string",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "30",
+    "level": 5,
+    "title": "Attention — Transformer Foundations",
+    "tools": "PyTorch",
+    "theory": "Scaled dot-product attention คำนวณ softmax(QKᵀ/√d) แล้วคูณ V เพื่อรวมข้อมูลตามความสัมพันธ์ของ token Multi-head attention เรียนหลาย representation; positional information ช่วยเรื่องลำดับ Causal mask กันไม่ให้ token เห็นอนาคต โมเดลภาษาต้องประเมิน hallucination และข้อจำกัดด้วย",
+    "example": "ถ้า query มี dot product สูงกับ key หนึ่ง token จะให้น้ำหนัก value นั้นมากขึ้น",
+    "questions": [
+      {
+        "prompt": "ทำไม divide ด้วย sqrt(d)?",
+        "options": [
+          "ช่วยควบคุม scale ของ logits",
+          "ลบ value",
+          "เพิ่มจำนวน token"
+        ],
+        "answer": 0,
+        "explanation": "ลดโอกาส softmax อิ่มตัวเมื่อมิติสูง"
+      },
+      {
+        "prompt": "Causal mask ป้องกันอะไร?",
+        "options": [
+          "เห็น token อนาคต",
+          "เห็น token อดีต",
+          "gradient ทั้งหมด"
+        ],
+        "answer": 0,
+        "explanation": "ใช้กับ autoregressive prediction"
+      }
+    ],
+    "task": "เขียน attention(q,k,v) สำหรับ tensors (...,seq,d) คืน weighted values และ weights; ใช้ softmax dim=-1",
+    "hint": "q @ k.transpose(-2,-1) / sqrt(q.shape[-1])",
+    "ref": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+    "id": "31",
+    "level": 5,
+    "title": "Transfer Learning — Freeze และ Fine-tune",
+    "tools": "PyTorch",
+    "theory": "Transfer learning นำ representation ที่เรียนจากงานเดิมมาใช้กับงานใหม่ Freeze backbone เมื่อ dataset เล็ก และ train head ก่อน; fine-tune บางชั้นด้วย learning rate ต่ำเมื่อ domain แตกต่าง ตรวจ validation และข้อกำหนด license ของ pretrained weights",
+    "example": "ใช้ image backbone ที่ train มาแล้ว เปลี่ยน classification head ให้ตรงจำนวน class ใหม่ โดยไม่ train backbone ช่วงแรก",
+    "questions": [
+      {
+        "prompt": "Freeze parameter หมายถึงอะไร?",
+        "options": [
+          "ไม่อัปเดต weight ด้วย gradient",
+          "ลบ layer",
+          "ปิด inference"
+        ],
+        "answer": 0,
+        "explanation": "requires_grad=False ทำให้ parameter ไม่รับ gradient"
+      },
+      {
+        "prompt": "Fine-tune ทั้งโมเดลบนข้อมูลน้อยเสี่ยงอะไร?",
+        "options": [
+          "overfitting",
+          "ข้อมูลเพิ่มเอง",
+          "loss เป็นศูนย์เสมอ"
+        ],
+        "answer": 0,
+        "explanation": "อาจเรียน noise และลืม representation เดิม"
+      }
+    ],
+    "task": "เขียน transfer(backbone,in_features,n_classes) คืน nn.Sequential(backbone,nn.Linear(...)) และ freeze ทุก parameter ของ backbone; lab ใช้ backbone จำลองเพื่อไม่ต้องดาวน์โหลด weights",
+    "hint": "for p in backbone.parameters(): p.requires_grad_(False)",
+    "ref": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+    "id": "32",
+    "level": 6,
+    "title": "Model Persistence — Reproducible Artifacts",
+    "tools": "scikit-learn, joblib",
+    "theory": "เก็บ fitted preprocessing และ model เป็น artifact เดียวพร้อม version, schema, training metadata และ environment versions การโหลด pickle/joblib จากแหล่งที่ไม่เชื่อถืออาจรันโค้ดอันตราย ห้ามโหลด artifact จากผู้ใช้โดยตรง ตรวจ prediction ก่อน/หลัง save",
+    "example": "Pipeline scaler+model ถูก save พร้อมกันเพื่อให้ inference transform แบบเดียวกับ training",
+    "questions": [
+      {
+        "prompt": "ควรเก็บ preprocessing กับ model แยกโดยไม่มี version ไหม?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ขึ้นกับ accuracy"
+        ],
+        "answer": 0,
+        "explanation": "เสี่ยง training-serving skew"
+      },
+      {
+        "prompt": "joblib.load ไฟล์ไม่รู้แหล่งปลอดภัยไหม?",
+        "options": [
+          "ปลอดภัย",
+          "ไม่ปลอดภัย",
+          "ปลอดภัยเมื่อไฟล์เล็ก"
+        ],
+        "answer": 1,
+        "explanation": "pickle-based formats อาจ execute code"
+      }
+    ],
+    "task": "เขียน save(model,path) และ load(path) ด้วย joblib สำหรับ artifact ที่เชื่อถือได้",
+    "hint": "joblib.dump / joblib.load",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "33",
+    "level": 6,
+    "title": "Serving — Prediction API และ Validation",
+    "tools": "Python, FastAPI (เสริม)",
+    "theory": "Inference service รับ request ตาม schema, validate input, แปลง feature ตามลำดับเดิม แล้วเรียก model.predict จัดการ error โดยไม่เปิดเผยข้อมูลภายใน Health endpoint ตรวจสถานะ service; readiness ตรวจ model พร้อมใช้งาน; แยก HTTP layer จาก pure prediction function เพื่อทดสอบได้",
+    "example": "JSON {\"features\":[1,2]} ต้องมีจำนวน feature ถูกต้อง เป็น finite numeric และตอบผล prediction เป็น JSON-serializable",
+    "questions": [
+      {
+        "prompt": "ควรรับ NaN โดยไม่ตรวจไหม?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ขึ้นกับ URL"
+        ],
+        "answer": 0,
+        "explanation": "input contract ต้องตรงกับ model"
+      },
+      {
+        "prompt": "ควรโหลด model ทุก request ไหม?",
+        "options": [
+          "ควร",
+          "ไม่ควร โหลดครั้งเดียวถ้าทำได้",
+          "ต้อง train ทุก request"
+        ],
+        "answer": 1,
+        "explanation": "ลด latency และความสิ้นเปลือง"
+      }
+    ],
+    "task": "เขียน predict(model,payload,n_features) รับ dict features เป็น list ตัวเลข finite ไม่รับ bool; validation ผิด raise ValueError; คืน {\"prediction\": float(...)}. ทดลองต่อ FastAPI ตามลิงก์",
+    "hint": "math.isfinite, isinstance(x,(int,float)) และไม่ใช่ bool",
+    "ref": "https://fastapi.tiangolo.com/tutorial/"
+  },
+  {
+    "id": "34",
+    "level": 6,
+    "title": "Experiment Tracking — Parameters และ Metrics",
+    "tools": "Python, JSON, MLflow (เสริม)",
+    "theory": "Experiment tracking เก็บ run ID, parameters, metrics, data/code version และ artifact path เพื่อเปรียบเทียบผลและ reproduce ใช้ MLflow ในโปรเจกต์ใหญ่ แต่ lab นี้ใช้ JSONL ที่อ่านง่าย ห้าม log secrets หรือข้อมูลส่วนบุคคล ตั้งชื่อ metric และ split ให้ชัดเจน",
+    "example": "run A depth=2 val_f1=.80 เทียบกับ run B depth=5 val_f1=.76; ยังไม่ใช้ test เลือก run",
+    "questions": [
+      {
+        "prompt": "ควร log อะไรเพื่อ reproduce?",
+        "options": [
+          "เฉพาะ accuracy",
+          "params, metrics, seed, code/data version",
+          "ชื่อผู้ใช้เท่านั้น"
+        ],
+        "answer": 1,
+        "explanation": "metadata ช่วยย้อนกลับไปทดลองได้"
+      },
+      {
+        "prompt": "ควร log API secret หรือไม่?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ใช่เมื่อ local"
+        ],
+        "answer": 0,
+        "explanation": "logs อาจถูกแชร์หรือเก็บระยะยาว"
+      }
+    ],
+    "task": "เขียน log_run(path,run) append JSON หนึ่งบรรทัดแบบ UTF-8 และ best_run(path,metric) คืน run ที่ metric สูงสุด; metric ต้องมีทุก run",
+    "hint": "json.dumps, json.loads, max(key=...)",
+    "ref": "https://mlflow.org/docs/latest/ml/tracking/"
+  },
+  {
+    "id": "35",
+    "level": 6,
+    "title": "Model Monitoring — Drift และ PSI",
+    "tools": "NumPy, Monitoring",
+    "theory": "Data drift คือ distribution ของ X เปลี่ยน; concept drift คือ P(y|X) เปลี่ยน; performance drift วัดจาก labels ที่มาถึงภายหลัง PSI เปรียบเทียบสัดส่วน bins ของ reference/current โดย sum((q-p)*ln(q/p)) ต้องใช้ bins เดียวกันและ smoothing สำหรับศูนย์ Drift alert ไม่ได้แปลว่าต้อง retrain ทันที",
+    "example": "หาก feature อายุเฉลี่ยเปลี่ยนจาก 30 เป็น 55 หลัง deploy ควรตรวจ source, segment และ performance ก่อน retrain",
+    "questions": [
+      {
+        "prompt": "Data drift กับ concept drift เหมือนกันไหม?",
+        "options": [
+          "ไม่",
+          "เหมือน",
+          "เหมือนเมื่อ PSI สูง"
+        ],
+        "answer": 0,
+        "explanation": "อย่างแรกคือ X เปลี่ยน อย่างหลังความสัมพันธ์กับ y เปลี่ยน"
+      },
+      {
+        "prompt": "PSI สูงควรทำอะไร?",
+        "options": [
+          "ตรวจสาเหตุและผลกระทบ",
+          "retrain โดยอัตโนมัติเสมอ",
+          "ลบ test"
+        ],
+        "answer": 0,
+        "explanation": "ต้องยืนยันคุณภาพและผลกระทบก่อนตัดสินใจ"
+      }
+    ],
+    "task": "เขียน psi(ref,cur,eps=1e-6) รับ counts แต่ละ bin แบบ nonnegative, normalize หลังบวก eps ทุก bin; คืน float PSI",
+    "hint": "np.asarray, normalize, np.log",
+    "ref": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+    "id": "36",
+    "level": 6,
+    "title": "ML Quality Engineering — Fairness และ CI",
+    "tools": "Python, scikit-learn, GitHub Actions",
+    "theory": "ML tests ครอบคลุม schema, missing, deterministic smoke test, metric regression และ slice metrics ไม่ใช่เพียง unit tests ของโค้ด Fairness ตรวจความแตกต่างของผลลัพธ์ตามกลุ่มอย่างระมัดระวังและตามกฎหมาย/บริบท; recall gap ไม่ใช่ตัวชี้วัดเดียว CI ควรรันบนทุก push และเก็บ final test แยก",
+    "example": "กลุ่ม A recall=.9, B=.5; gap=.4 ควรตรวจ sample size, labeling และผลกระทบ ก่อนเลือกแนวทางแก้",
+    "questions": [
+      {
+        "prompt": "Accuracy รวมสูงพอไหม?",
+        "options": [
+          "ไม่ ต้องตรวจ slices ที่เกี่ยวข้อง",
+          "พอเสมอ",
+          "พอถ้า seed คงที่"
+        ],
+        "answer": 0,
+        "explanation": "ค่าเฉลี่ยอาจปกปิดความผิดพลาดในกลุ่มย่อย"
+      },
+      {
+        "prompt": "กลุ่มที่ไม่มี positive จริงควรนิยาม recall อย่างไรใน lab?",
+        "options": [
+          "1 เสมอ",
+          "None เพื่อแสดงว่าไม่สามารถวัดได้",
+          "สุ่ม"
+        ],
+        "answer": 1,
+        "explanation": "ไม่มี denominator จึงไม่ควรแปลเป็น performance"
+      }
+    ],
+    "task": "เขียน slice_recall(y,p,groups) คืน dict group→recall หรือ None เมื่อไม่มี positive; ตรวจ CI workflow ที่แนบมา",
+    "hint": "zip และนับ positive/true positive ต่อกลุ่ม",
+    "ref": "https://docs.github.com/en/actions"
+  },
+  {
+    "id": "37",
+    "level": 6,
+    "title": "Capstone — End-to-end Classification",
+    "tools": "scikit-learn, joblib, Git",
+    "theory": "โครงการจริงต้องกำหนด objective และ baseline ก่อน train สร้าง holdout split แบบ stratified, ใช้ preprocessing pipeline, fit เฉพาะ train, วัด F1 และเทียบ dummy baseline บน test ที่ไม่ใช้ tuning จัดทำ model card ระบุข้อจำกัด dataset และ monitoring plan Lab ใช้ breast cancer dataset เพื่อการศึกษา ไม่ใช่เครื่องมือวินิจฉัย",
+    "example": "เปรียบเทียบ baseline ที่ทาย class ที่พบบ่อยกับ logistic classifier จาก held-out test; หากดีขึ้นจึงพิจารณาขั้นต่อไป",
+    "questions": [
+      {
+        "prompt": "ควรเลือกโมเดลจาก final test ซ้ำหรือไม่?",
+        "options": [
+          "ไม่",
+          "ใช่",
+          "ใช่เมื่อ model card มี"
+        ],
+        "answer": 0,
+        "explanation": "final test ควรใช้ประเมินหลังตัดสินใจ"
+      },
+      {
+        "prompt": "Model card ควรบอกอะไร?",
+        "options": [
+          "เฉพาะชื่อ model",
+          "intended use, metrics, data, limitations",
+          "เฉพาะราคา GPU"
+        ],
+        "answer": 1,
+        "explanation": "ช่วยผู้ใช้เข้าใจขอบเขตและความเสี่ยง"
+      }
+    ],
+    "task": "เขียน run(X,y) split test_size=.25,stratify=y,seed42; fit scaler+logistic(max_iter=2000) และ DummyClassifier(strategy=\"most_frequent\"); คืน dict model, f1 (macro), baseline_f1 (macro), test_size. เพิ่ม model_card.md ตาม template แล้วทำ portfolio ของตัวเอง (เอกสารประเมินเอง)",
+    "hint": "train_test_split; f1_score(average=\"macro\",zero_division=0)",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+    "id": "38",
+    "level": 6,
+    "title": "Expert Capstone — Trading Research และ Leakage-safe Backtest",
+    "tools": "NumPy, Pandas, scikit-learn",
+    "theory": "การใช้ ML กับราคา financial time series ต้องจำลอง information set ณ เวลาตัดสินใจ feature จากอดีตเท่านั้น label forward return ใช้เพื่อ train ไม่ใช่ feature ใช้ walk-forward พร้อม purge/gap ตาม label horizon และคิด spread, commission, slippage ทดสอบหลายช่วงและหลีกเลี่ยง tuning บน test; ผลย้อนหลังไม่รับประกันกำไร",
+    "example": "หากใช้ราคาปิด t ตัดสินใจหลังแท่งปิด ต้องกำหนดราคาเข้าในอนาคตที่ซื้อขายได้; lab นี้วัด signal ที่มีผลตอบแทนช่วงถัดไปแบบสมมติและหักต้นทุน ไม่ได้จำลอง execution จริง",
+    "questions": [
+      {
+        "prompt": "Random shuffle สำหรับ time series trading เสี่ยงอะไร?",
+        "options": [
+          "ใช้อนาคตใน train",
+          "ลด spread",
+          "ทำให้ strategy รับประกันกำไร"
+        ],
+        "answer": 0,
+        "explanation": "ไม่สะท้อนลำดับข้อมูลจริง"
+      },
+      {
+        "prompt": "ควรใช้กำไร gross หรือ net เพื่อตัดสิน strategy?",
+        "options": [
+          "gross เท่านั้น",
+          "net หลังต้นทุนสมจริง",
+          "accuracy เท่านั้น"
+        ],
+        "answer": 1,
+        "explanation": "ต้นทุนอาจทำให้กำไร gross หายทั้งหมด"
+      }
+    ],
+    "task": "เขียน net_returns(signal,returns,cost) โดย signal เป็น position -1/0/1 ที่กำหนดก่อนช่วง return; turnover = abs(signal[t]-signal[t-1]) เริ่มจาก flat; คืน signal*returns-cost*turnover. ไม่คิดค่าปิดสุดท้ายใน lab; เพิ่มเองเมื่อต้องการปิดสถานะ",
+    "hint": "np.diff(signal,prepend=0); cost เป็นสัดส่วนต่อการเปลี่ยน position หนึ่งหน่วย",
+    "ref": "https://scikit-learn.org/stable/user_guide.html"
+  }
+]

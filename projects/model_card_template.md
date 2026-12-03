@@ -1,0 +1,12 @@
+# Model card
+- Intended use and non-intended use:
+- Dataset source, license, date, limitations:
+- Features available at inference and label definition:
+- Train / validation / test split and rationale:
+- Baseline and acceptance criteria:
+- Model configuration, random seed, package versions:
+- Held-out metrics and uncertainty:
+- Error analysis and slice metrics:
+- Serving contract, latency budget, fallback:
+- Monitoring, drift investigation and rollback:
+- Known limitations and ethical/privacy considerations:
