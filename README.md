@@ -1,5 +1,8 @@
 # Machine Learning Zero to Hero (ภาษาไทย)
 
+> **[Open the English interactive course](Learn.html)**
+> Download the HTML file and open it in your browser. Each of the 38 chapters has three checked steps. Progress stays in this browser when local storage is available. The original course is documented below.
+
 หลักสูตร local-first แบบเรียนทีละขั้น 6 ระดับ 38 บท 76 quiz และ 38 Python labs พร้อม starter, hint, test และ reference solution. ใช้ browser เป็นตัวจัดการบทเรียน และ VS Code/terminal เขียนโค้ดจริง. ไม่ต้องมีบัญชี cloud หรือ API key; ไม่ต้องใช้ GPU สำหรับ lab ที่แนบมา.
 
 ## 1. เริ่มต้นบน Windows

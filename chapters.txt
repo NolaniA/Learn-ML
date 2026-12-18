@@ -1,0 +1,38 @@
+Python functions|Trace def fee(x) with body return max(0, x - 2). Subtract first and clamp at zero.|fee(1)~0|fee(3)~1|fee(7)~5
+Vector dot products|Multiply corresponding entries and sum. Use vector [2,3].|Dot with [1,0]~2|Dot with [0,1]~3|Dot with [2,2]~10
+Missing values|Separate detection from removal and replacement in pandas.|Flag missing cells~isna|Remove rows containing missing values by default~dropna|Replace missing cells~fillna
+Descriptive statistics|Sort 9, 1, 2. Compare the middle value, arithmetic average and spread.|Median~2|Mean~4|Range~8
+Conditional probability|Of 100 orders, 20 are late, 10 are refunded and 5 are both. Restrict the denominator to the given group.|Late and refunded overall~5%|Refunded given late~25%|Late given refunded~50%
+Gradient descent|New weight = old weight minus learning rate times gradient. Start each case at 5 with rate 0.5.|Gradient 2~4|Gradient 0~5|Gradient −4~7
+Dataset splits|Keep the final estimate independent of model selection.|Fit model weights~Training set|Select tuning settings~Validation set|Estimate final performance once~Test set
+Linear prediction|Use y = 3x + 2. Multiply before adding the intercept.|x = 0~2|x = 2~8|x = −1~−1
+Logistic scores|The sigmoid increases with the score and crosses 0.5 at zero.|Score −2~Below 0.5|Score 0~Exactly 0.5|Score 2~Above 0.5
+Nearest neighbors|Distances from query 5 are absolute differences. Training points are 4, 7, 1.|Closest point~4|Second closest~7|Farthest~1
+Decision trees|Follow one branch at a time. Below 10 goes left. Otherwise split again at 20 with equality going right.|Input 9~Left|Input 10~Right then left|Input 20~Right then right
+Random forests|Diversify trees before aggregating their predictions.|Sample rows with replacement~Bootstrap|Limit candidate columns per split~Feature subsampling|Combine class votes by frequency~Majority vote
+Support vectors|Locate the boundary, the gap and the influential samples.|Separating hyperplane~Decision boundary|Separation buffer~Margin|Training points defining the separator~Support vectors
+Classification scores|Use TP=6, FP=2, FN=6. Divide true positives by predicted positives or actual positives, then take the harmonic mean.|Precision~75%|Recall~50%|F1~60%
+Regression errors|Absolute errors are 0 and 4. Average raw magnitudes or squares, then root the squared average for RMSE.|MAE~2|MSE~8|RMSE to two decimals~2.83
+Five-fold validation|Split 100 rows evenly. Each fold takes one turn as validation.|Validation rows per round~20|Training rows per round~80|Number of fits~5
+Learning curves|Compare training and validation error under the same metric.|Low training but high validation error~Overfitting|Both errors persistently high on a learnable task~Underfitting|Both low on independent samples~Good generalization
+Leakage prevention|Fit transformations only on training examples and reuse their state.|Learn training mean~fit|Apply fixed scaling to validation~transform|Compute mean across train and test~Leakage
+Grid search|Multiply independent option counts. Each candidate runs once per fold.|Two depths and three rates~6 candidates|Fits using four folds before refitting~24 fits|One extra fit for the selected model~25 fits
+K-means|Assign points to nearest centers and update each center to the group mean.|Center of 2 and 4~3|Center of 6 and 10~8|Center of 0, 5 and 10~5
+Explained variance|Components explain 60%, 25% and 15% in order. Add them cumulatively.|First component~60%|First two~85%|All three~100%
+Unequal error costs|Each missed positive costs 5 units. Each false alarm costs 1.|Two misses alone~10|Three false alarms alone~3|One miss and two false alarms~7
+Boosting updates|Add a scaled correction to the current prediction of 10. Use learning rate 0.2.|Correction +5~11|Correction −10~8|Correction 0~10
+Time series lags|Forecast Friday before it begins. Count lags backward from the target day.|Lag 1~Thursday|Lag 2~Wednesday|Lag 4~Monday
+Permutation importance|Subtract shuffled accuracy from baseline accuracy of 90%. Express the difference in percentage points.|Shuffled accuracy 70%~20|Shuffled accuracy 90%~0|Shuffled accuracy 92%~−2
+Autograd|For y = x² the local gradient is 2x. Evaluate each independently.|x = −2~−4|x = 0~0|x = 3~6
+Training loop|Trace a clean gradient update from inputs to changed weights.|Compute predictions~Forward pass|Differentiate loss~Backward pass|Apply gradients~Optimizer step
+Convolution size|With stride one and no padding, output width equals input width minus kernel width plus one. Input width is 8.|Kernel width 1~8|Width 3~6|Width 5~4
+TF-IDF|Combine local frequency with a penalty for words common across documents.|Count within one document~Term frequency|Number of documents containing a word~Document frequency|Weight favoring rarer words~Inverse document frequency
+Attention roles|A token asks for information, compares descriptors and blends content.|What a token seeks~Query|What others match against~Key|Content combined by weights~Value
+Transfer learning|Reuse a learned representation and decide which parameters may change.|Keep backbone weights fixed~Freeze|Replace task-specific output module~Head replacement|Update pretrained weights~Fine-tune
+Model packaging|Ship enough context to reproduce a prediction.|Learned parameters~Weights|Expected names and types~Input schema|Pinned dependency versions~Lockfile
+Prediction validation|The contract requires age as an integer from 0 through 120.|{}~Missing field|{"age":"20"}~Type mismatch|{"age":140}~Range violation
+Experiment tracking|Separate choices, outcomes and saved files.|Chosen learning rate~Parameter|Measured validation loss~Metric|Saved model file~Artifact
+Distribution drift|Compare inputs, outcomes and their relationship over time.|Input distribution changes~Covariate shift|Class proportions change with stable class conditionals~Label shift|Outcome relationship given input changes~Concept drift
+Subgroup evaluation|Divide correct predictions by cases in each group. Compare rates in percentage points.|Group A gets 90 of 100~90%|Group B gets 40 of 50~80%|Absolute accuracy gap~10 points
+Classifier launch|A support queue needs high recall under a review limit.|Define review capacity~Constraint|Tune threshold on held-out development data~Validation|Measure once on untouched data~Final evaluation
+Historical simulation|Respect the information available at each simulated decision time.|Use tomorrow’s close today~Look-ahead bias|Evaluate successive future windows~Walk-forward testing|Include simulated fees and slippage~Cost modeling
